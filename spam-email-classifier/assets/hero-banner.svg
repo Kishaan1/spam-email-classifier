@@ -1,0 +1,54 @@
+<svg viewBox="0 0 1200 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SENTINEL AI — Intelligent Spam Email Detection System">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07090E" />
+      <stop offset="55%" stop-color="#0B0F18" />
+      <stop offset="100%" stop-color="#151C2B" />
+    </linearGradient>
+    <radialGradient id="solarGlow" cx="82%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#FF5A2C" stop-opacity="0.28" />
+      <stop offset="55%" stop-color="#3B82F6" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#07090E" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="waveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF5A2C" stop-opacity="0.22" />
+      <stop offset="50%" stop-color="#3B82F6" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.14" />
+    </linearGradient>
+    <style>
+      @keyframes floatWave {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(6px); }
+      }
+      @keyframes pulseDot {
+        0%, 100% { opacity: 0.7; r: 4; }
+        50% { opacity: 1; r: 6; }
+      }
+      .wave-anim { animation: floatWave 6s ease-in-out infinite; }
+      .dot-anim { animation: pulseDot 2.8s ease-in-out infinite; }
+      .title { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 800; fill: #F4F6FB; letter-spacing: 2px; }
+      .subtitle { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 500; fill: #B4BED2; }
+      .kicker { font-family: 'Consolas', monospace; font-weight: 700; fill: #FF5A2C; letter-spacing: 2.5px; }
+    </style>
+  </defs>
+
+  <!-- Base & Ambient Glow -->
+  <rect width="1200" height="220" rx="14" fill="url(#bgGrad)" />
+  <rect width="1200" height="220" rx="14" fill="url(#solarGlow)" />
+
+  <!-- Subtle Animated Wave Overlays -->
+  <path class="wave-anim" d="M0,165 C220,130 440,195 720,155 C940,125 1080,175 1200,150 L1200,220 L0,220 Z" fill="url(#waveGrad1)" />
+  <path d="M0,185 C300,160 580,210 900,175 C1060,158 1140,185 1200,178 L1200,220 L0,220 Z" fill="#101521" fill-opacity="0.72" />
+
+  <!-- Geometric Shield Motif on Right -->
+  <g transform="translate(1030, 48)">
+    <path d="M55,8 L102,26 L96,74 C92,102 74,118 55,126 C36,118 18,102 14,74 L8,26 Z" fill="#101521" stroke="#FF5A2C" stroke-width="2.5" />
+    <path d="M34,64 L49,79 L78,48" fill="none" stroke="#10B981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <!-- Left Typography -->
+  <circle class="dot-anim" cx="68" cy="56" r="4.5" fill="#FF5A2C" />
+  <text x="84" y="61" font-size="12" class="kicker">AI-POWERED EMAIL SECURITY</text>
+  <text x="64" y="118" font-size="48" class="title">SENTINEL AI</text>
+  <text x="66" y="154" font-size="18" class="subtitle">Smarter Email. Safer Decisions. · TF-IDF + Multinomial Naive Bayes + Dual AI</text>
+</svg>
