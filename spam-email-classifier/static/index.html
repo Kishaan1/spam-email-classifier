@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SENTINEL AI — Your Inbox. Protected by Intelligence.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div id="scroll-progress" class="scroll-progress"></div>
+
+  <!-- =====================================================================
+       MARKETING HEADER (Hidden when /app is active)
+       ===================================================================== -->
+  <header id="marketing-header" class="site-header">
+    <div class="container nav-bar">
+      <button class="brand-link" onclick="navigateRoute('/')">
+        <img src="/assets/logo.png" alt="SENTINEL AI" class="brand-logo" onerror="this.style.display='none'" />
+        <span>SENTINEL AI</span>
+      </button>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <button class="nav-link active" data-route="/" onclick="navigateRoute('/')">Home</button>
+        <button class="nav-link" data-route="/features" onclick="navigateRoute('/features')">Features</button>
+        <button class="nav-link" onclick="goHowItWorks()">How It Works</button>
+        <button class="nav-link" data-route="/model-intelligence" onclick="navigateRoute('/model-intelligence')">Model Intelligence</button>
+        <button class="nav-link" data-route="/docs" onclick="navigateRoute('/docs')">Documentation</button>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" onclick="toggleTheme()" aria-label="Toggle light and dark theme" title="Toggle theme">
+          <i data-lucide="sun"></i>
+        </button>
+        <button class="btn btn-accent btn-sm" onclick="navigateRoute('/app')">
+          <span>Get Started</span>
+          <i data-lucide="arrow-right" class="nudge-right"></i>
+        </button>
+        <button id="mobile-menu-btn" class="icon-btn mobile-only" onclick="toggleMobileMenu()" aria-label="Toggle menu" aria-expanded="false">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="mobile-menu hidden">
+      <button class="nav-link" onclick="navigateRoute('/'); toggleMobileMenu(false)">Home</button>
+      <button class="nav-link" onclick="navigateRoute('/features'); toggleMobileMenu(false)">Features</button>
+      <button class="nav-link" onclick="goHowItWorks(); toggleMobileMenu(false)">How It Works</button>
+      <button class="nav-link" onclick="navigateRoute('/model-intelligence'); toggleMobileMenu(false)">Model Intelligence</button>
+      <button class="nav-link" onclick="navigateRoute('/docs'); toggleMobileMenu(false)">Documentation</button>
+      <button class="btn btn-accent btn-full" onclick="navigateRoute('/app'); toggleMobileMenu(false)">Get Started</button>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       PAGE 1: HOME / LANDING PAGE
+       ===================================================================== -->
+  <div id="view-home" class="site-view active">
+    <!-- Hero -->
+    <section class="hero-section">
+      <div class="redsun-horizon"></div>
+      <div class="container hero-grid">
+        <div class="reveal in-view">
+          <div class="hero-eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span>AI-Powered Spam Email Classification</span>
+          </div>
+          <div class="hero-title-wrap">
+            <h1 class="hero-title">Your Inbox. Protected by Intelligence.</h1>
+          </div>
+          <p class="hero-desc">
+            An intelligent machine learning system that analyses email content, detects suspicious patterns and helps distinguish spam from legitimate messages.
+          </p>
+          <div class="hero-ctas">
+            <button class="btn btn-accent btn-lg" onclick="navigateRoute('/app')">
+              <span>Start Scanning</span>
+              <i data-lucide="arrow-right" class="nudge-right"></i>
+            </button>
+            <button class="btn btn-outline btn-lg" onclick="navigateRoute('/features')">
+              <span>Explore Platform</span>
+            </button>
+          </div>
+          <div class="status-tag tag-green" id="home-engine-badge">Engine Active · TF-IDF + MultinomialNB</div>
+        </div>
+
+        <!-- Layered Product Composition -->
+        <div class="hero-visual reveal in-view">
+          <div class="hero-card-back"></div>
+          <div class="hero-card-main">
+            <div class="mock-bar">
+              <div class="dots"><span></span><span></span><span></span></div>
+              <span class="mono muted" style="font-size:0.74rem;">sentinel.ai / live-classifier</span>
+              <span class="status-tag tag-green">Verified Model</span>
+            </div>
+
+            <div class="mock-email">
+              <div class="mock-email-line"><strong>Subject:</strong> URGENT: Verify your bank account immediately</div>
+              <div class="mock-email-line muted">Congratulations! You have been selected for a $1,000 cash reward. Verify your bank details...</div>
+            </div>
+
+            <div class="mock-verdict">
+              <div class="mock-verdict-left">
+                <div class="mock-icon-box"><i data-lucide="shield-alert"></i></div>
+                <div>
+                  <div class="mock-verdict-title">SPAM DETECTED · High Risk</div>
+                  <div class="mock-verdict-sub">Suspicious reward &amp; urgency patterns</div>
+                </div>
+              </div>
+              <div class="mock-score">
+                <strong class="mono">81.2%</strong>
+                <span>Confidence</span>
+              </div>
+            </div>
+
+            <div class="mock-pills">
+              <span class="sig-chip">urgent</span>
+              <span class="sig-chip">congratulations</span>
+              <span class="sig-chip">bank account</span>
+              <span class="sig-chip">cash</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust / Technology Strip -->
+    <section class="tech-strip">
+      <div class="container tech-strip-inner">
+        <span class="tech-label">Core Technologies</span>
+        <div class="tech-items">
+          <span class="tech-pill">Machine Learning</span>
+          <span class="tech-pill">Natural Language Processing</span>
+          <span class="tech-pill">TF-IDF</span>
+          <span class="tech-pill">Naive Bayes Classification</span>
+          <span class="tech-pill">Python</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Showcase with Interactive Tabs -->
+    <section class="section section-navy">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Product Showcase</span>
+          <h2>One cohesive workspace for scanning, batch CSVs, and model telemetry.</h2>
+          <p>Switch between live interface previews or launch the full scanner directly.</p>
+        </div>
+
+        <div class="showcase-frame reveal">
+          <div class="showcase-top">
+            <div class="dots"><span></span><span></span><span></span></div>
+            <div class="tab-group">
+              <button class="tab-btn active" onclick="switchShowcaseTab('scan', this)">Spam Detection</button>
+              <button class="tab-btn" onclick="switchShowcaseTab('bulk', this)">Bulk Analysis</button>
+              <button class="tab-btn" onclick="switchShowcaseTab('intel', this)">Model Intelligence</button>
+              <button class="tab-btn" onclick="switchShowcaseTab('hist', this)">Detection History</button>
+            </div>
+            <button class="btn btn-accent btn-sm" onclick="navigateRoute('/app/scanner')">Open Live App</button>
+          </div>
+
+          <div id="tab-scan" class="showcase-panel active">
+            <div>
+              <h3 style="margin-top:0;">Real-Time Email Classification</h3>
+              <p class="muted">Paste any email subject and message body. The backend cleans text, normalizes URLs, computes TF-IDF n-grams, and returns SPAM or NOT SPAM with calibrated probabilities.</p>
+              <button class="btn btn-outline btn-sm mt-12" onclick="navigateRoute('/app/scanner')">Try Email Scanner</button>
+            </div>
+            <div class="split-panel">
+              <div class="mock-verdict" style="background:var(--green-bg); border-color:var(--green-border);">
+                <div class="mock-verdict-left">
+                  <div class="mock-icon-box" style="background:rgba(16,185,129,0.18); color:var(--green);"><i data-lucide="shield-check"></i></div>
+                  <div>
+                    <div class="mock-verdict-title" style="color:var(--green);">NOT SPAM · Low Risk</div>
+                    <div class="mock-verdict-sub">Normal workplace communication</div>
+                  </div>
+                </div>
+                <div class="mock-score"><strong class="mono" style="color:var(--green);">82.1%</strong><span>Confidence</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="tab-bulk" class="showcase-panel">
+            <div>
+              <h3 style="margin-top:0;">Batch CSV Scanning &amp; Export</h3>
+              <p class="muted">Upload a CSV file containing multiple messages, filter by Spam or Not Spam, sort by confidence score, and export a downloadable CSV report.</p>
+              <button class="btn btn-outline btn-sm mt-12" onclick="navigateRoute('/app/bulk')">Open Bulk Analysis</button>
+            </div>
+            <div class="split-panel">
+              <div class="info-list">
+                <div><span>Format</span><strong>UTF-8 CSV</strong></div>
+                <div><span>Output Labels</span><strong>Spam / Not Spam</strong></div>
+                <div><span>Export</span><strong>Downloadable CSV Report</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="tab-intel" class="showcase-panel">
+            <div>
+              <h3 style="margin-top:0;">Transparent Model Intelligence</h3>
+              <p class="muted">Every metric—Accuracy, Precision, Recall, F1-Score, and Confusion Matrix—is computed strictly on a held-out 20% stratified test split.</p>
+              <button class="btn btn-outline btn-sm mt-12" onclick="navigateRoute('/model-intelligence')">View Model Intelligence</button>
+            </div>
+            <div class="split-panel">
+              <div class="info-list">
+                <div><span>Test Accuracy</span><strong id="sc-acc" class="mono">--</strong></div>
+                <div><span>Precision / Recall</span><strong id="sc-pr" class="mono">--</strong></div>
+                <div><span>F1-Score</span><strong id="sc-f1" class="mono">--</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="tab-hist" class="showcase-panel">
+            <div>
+              <h3 style="margin-top:0;">Searchable Detection History</h3>
+              <p class="muted">Review every email classified during your session, filter by verdict or date, inspect full previews, and manage audit records.</p>
+              <button class="btn btn-outline btn-sm mt-12" onclick="navigateRoute('/app/history')">Open History</button>
+            </div>
+            <div class="split-panel">
+              <div class="info-list">
+                <div><span>Filters</span><strong>Search · Verdict · Date</strong></div>
+                <div><span>Inspection</span><strong>Modal Detail View</strong></div>
+                <div><span>Controls</span><strong>Delete Row · Clear All</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Bento Grid -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Capabilities</span>
+          <h2>Engineered for precision and clarity.</h2>
+          <p>Seven integrated capabilities powered by your Python and scikit-learn pipeline.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-wide reveal">
+            <div class="bento-icon orange"><i data-lucide="shield-check"></i></div>
+            <h3>Smart Spam Detection</h3>
+            <p>Distinguishes phishing lures, prize scams, and aggressive promotions from legitimate personal and workplace emails.</p>
+          </article>
+          <article class="bento-card reveal">
+            <div class="bento-icon blue"><i data-lucide="file-search"></i></div>
+            <h3>Email Content Analysis</h3>
+            <p>Normalizes URLs, email addresses, and punctuation before extracting unigram and bigram TF-IDF features.</p>
+          </article>
+          <article class="bento-card reveal">
+            <div class="bento-icon violet"><i data-lucide="cpu"></i></div>
+            <h3>Machine Learning Classification</h3>
+            <p>Uses a trained Multinomial Naive Bayes classifier persisted with Joblib for instant inference.</p>
+          </article>
+          <article class="bento-card reveal">
+            <div class="bento-icon green"><i data-lucide="gauge"></i></div>
+            <h3>Confidence Scoring</h3>
+            <p>Displays exact class probabilities, risk level, and top log-odds signal words for every prediction.</p>
+          </article>
+          <article class="bento-card reveal">
+            <div class="bento-icon blue"><i data-lucide="layers"></i></div>
+            <h3>Bulk Email Processing</h3>
+            <p>Analyze entire CSV datasets in one click with interactive filtering, sorting, and CSV export.</p>
+          </article>
+          <article class="bento-card reveal">
+            <div class="bento-icon violet"><i data-lucide="history"></i></div>
+            <h3>Detection History</h3>
+            <p>Searchable session audit log with timestamps, full message previews, and record management.</p>
+          </article>
+          <article class="bento-card bento-wide reveal">
+            <div class="bento-icon blue"><i data-lucide="bar-chart-3"></i></div>
+            <h3>Model Evaluation</h3>
+            <p>Inspect real held-out test-set Accuracy, Precision, Recall, F1-Score, Confusion Matrix, and dataset distribution.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works (4-Step Animated Workflow) -->
+    <section id="home-how-it-works" class="section section-navy">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">How It Works</span>
+          <h2>Four transparent steps from message to verdict.</h2>
+        </div>
+
+        <div class="workflow-4">
+          <div class="wf-step reveal">
+            <div class="wf-num mono">01</div>
+            <h3>Submit Email</h3>
+            <p>Paste an email subject and content, load a sample, or upload a CSV file.</p>
+          </div>
+          <div class="wf-arrow"><i data-lucide="arrow-right"></i></div>
+          <div class="wf-step reveal">
+            <div class="wf-num mono">02</div>
+            <h3>Analyse Content</h3>
+            <p>Preprocessing cleans text and transforms it into TF-IDF n-gram vectors.</p>
+          </div>
+          <div class="wf-arrow"><i data-lucide="arrow-right"></i></div>
+          <div class="wf-step reveal">
+            <div class="wf-num mono">03</div>
+            <h3>Classify Message</h3>
+            <p>Multinomial Naive Bayes computes spam and legitimate probabilities.</p>
+          </div>
+          <div class="wf-arrow"><i data-lucide="arrow-right"></i></div>
+          <div class="wf-step reveal">
+            <div class="wf-num mono">04</div>
+            <h3>Display Results</h3>
+            <p>Review SPAM or NOT SPAM verdict, confidence score, risk level, and signals.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Home Model Intelligence Summary -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Model Intelligence</span>
+          <h2>Real metrics from the held-out test dataset.</h2>
+          <p>All figures below are loaded live from the evaluated scikit-learn model.</p>
+        </div>
+
+        <div class="kpi-4 reveal">
+          <div class="kpi-card"><span class="kpi-label">Accuracy</span><div id="home-acc" class="kpi-value mono">--</div><span class="muted" style="font-size:0.78rem;">Held-out test split</span></div>
+          <div class="kpi-card"><span class="kpi-label">Precision</span><div id="home-prec" class="kpi-value mono">--</div><span class="muted" style="font-size:0.78rem;">Spam positive predictive</span></div>
+          <div class="kpi-card"><span class="kpi-label">Recall</span><div id="home-rec" class="kpi-value mono">--</div><span class="muted" style="font-size:0.78rem;">Spam sensitivity</span></div>
+          <div class="kpi-card"><span class="kpi-label">F1-Score</span><div id="home-f1" class="kpi-value mono">--</div><span class="muted" style="font-size:0.78rem;">Balanced harmonic mean</span></div>
+        </div>
+
+        <div class="final-cta mt-24 reveal" style="margin-top:56px;">
+          <h2>Make Every Email Decision Smarter.</h2>
+          <p>Test real messages, inspect confidence scores, or run bulk CSV classification with SENTINEL AI.</p>
+          <button class="btn btn-accent btn-lg" onclick="navigateRoute('/app/scanner')">
+            <span>Try SENTINEL AI</span>
+            <i data-lucide="arrow-right" class="nudge-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- =====================================================================
+       PAGE 2: FEATURES PAGE
+       ===================================================================== -->
+  <div id="view-features" class="site-view">
+    <section class="page-hero">
+      <div class="container">
+        <span class="kicker">Platform Features</span>
+        <h1>Built around real NLP and statistical classification.</h1>
+        <p>Every capability in SENTINEL AI connects directly to the Python preprocessing, TF-IDF vectorization, and Multinomial Naive Bayes pipeline.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="split-band reveal">
+          <div>
+            <span class="kicker">01 · Classification</span>
+            <h2>Email Classification &amp; Content Analysis</h2>
+            <p class="muted">Combines email subject and body, replaces URLs and email addresses with normalized tokens, removes noise, and evaluates unigram and bigram TF-IDF weights.</p>
+            <button class="btn btn-accent btn-sm mt-12" onclick="navigateRoute('/app/scanner')">Open Scanner</button>
+          </div>
+          <div class="split-panel">
+            <div class="info-list">
+              <div><span>Step 1</span><strong>Lowercase &amp; Token Normalization</strong></div>
+              <div><span>Step 2</span><strong>TF-IDF Vectorization (1–2 n-grams)</strong></div>
+              <div><span>Step 3</span><strong>Multinomial Naive Bayes Inference</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="split-band reverse reveal">
+          <div class="split-panel">
+            <div class="meter-box" style="margin-top:0;">
+              <div class="meter-row"><span>Spam Probability</span><strong class="mono text-red">81.2%</strong></div>
+              <div class="meter-track"><div class="meter-fill red" style="width:81.2%;"></div></div>
+              <div class="meter-row mt-12"><span>Legitimate Probability</span><strong class="mono text-green">18.8%</strong></div>
+              <div class="meter-track"><div class="meter-fill green" style="width:18.8%;"></div></div>
+            </div>
+          </div>
+          <div>
+            <span class="kicker">02 · Explainability</span>
+            <h2>Confidence Scoring &amp; Signal Words</h2>
+            <p class="muted">Each prediction includes calibrated class probabilities, a risk level (Low, Elevated, or High Risk), and the exact words from the email that influenced the Naive Bayes log-odds.</p>
+          </div>
+        </div>
+
+        <div class="split-band reveal">
+          <div>
+            <span class="kicker">03 · Scale &amp; Audit</span>
+            <h2>Bulk Analysis, History &amp; Model Intelligence</h2>
+            <p class="muted">Upload CSV files for batch scoring, search and filter session detection history, and inspect test-set Confusion Matrix and Precision/Recall metrics anytime.</p>
+            <button class="btn btn-outline btn-sm mt-12" onclick="navigateRoute('/app/bulk')">Try Bulk CSV Upload</button>
+          </div>
+          <div class="split-panel">
+            <div class="info-list">
+              <div><span>Bulk Input</span><strong>CSV Upload + Sample Template</strong></div>
+              <div><span>Audit Log</span><strong>Search, Filter, Inspect, Delete</strong></div>
+              <div><span>Analytics</span><strong>Live Held-Out Test Metrics</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- =====================================================================
+       PAGE 3: DEDICATED SENTINEL AI APPLICATION (/app)
+       ===================================================================== -->
+  <div id="view-app" class="site-view">
+    <header class="app-topbar">
+      <div class="app-topbar-left">
+        <button class="icon-btn" onclick="toggleAppSidebar()" aria-label="Toggle sidebar" title="Toggle sidebar">
+          <i data-lucide="panel-left"></i>
+        </button>
+        <button class="brand-link" onclick="navigateRoute('/app/dashboard')">
+          <img src="/assets/logo.png" alt="SENTINEL AI" class="brand-logo" onerror="this.style.display='none'" />
+          <span>SENTINEL AI</span>
+        </button>
+        <span class="muted">/</span>
+        <strong id="app-topbar-title" style="font-size:0.9rem;">Overview</strong>
+      </div>
+      <div class="app-topbar-right">
+        <div class="app-search">
+          <i data-lucide="search"></i>
+          <input id="app-global-search" type="text" placeholder="Search detections..." onkeydown="handleAppGlobalSearch(event)" />
+        </div>
+        <span id="app-engine-pill" class="status-tag tag-green">ML Engine Active</span>
+        <button class="icon-btn" onclick="toggleTheme()" aria-label="Toggle light and dark theme" title="Toggle theme">
+          <i data-lucide="sun"></i>
+        </button>
+        <button class="icon-btn" onclick="navigateRoute('/app/settings')" aria-label="Application settings" title="Settings">
+          <i data-lucide="settings"></i>
+        </button>
+      </div>
+    </header>
+
+    <div class="app-shell">
+      <aside id="app-sidebar" class="app-sidebar">
+        <div>
+          <nav class="app-nav" aria-label="Application Navigation">
+            <button class="app-nav-item active" data-tab="dashboard" onclick="navigateRoute('/app/dashboard')"><i data-lucide="layout-dashboard"></i><span class="nav-label">Overview</span></button>
+            <button class="app-nav-item" data-tab="scanner" onclick="navigateRoute('/app/scanner')"><i data-lucide="scan-search"></i><span class="nav-label">Email Scanner</span></button>
+            <button class="app-nav-item" data-tab="bulk" onclick="navigateRoute('/app/bulk')"><i data-lucide="layers"></i><span class="nav-label">Bulk Analysis</span></button>
+            <button class="app-nav-item" data-tab="history" onclick="navigateRoute('/app/history')"><i data-lucide="history"></i><span class="nav-label">Detection History</span></button>
+            <button class="app-nav-item" data-tab="intelligence" onclick="navigateRoute('/app/intelligence')"><i data-lucide="cpu"></i><span class="nav-label">Model Intelligence</span></button>
+            <button class="app-nav-item" onclick="navigateRoute('/docs')"><i data-lucide="book-open"></i><span class="nav-label">Documentation</span></button>
+            <button class="app-nav-item" data-tab="settings" onclick="navigateRoute('/app/settings')"><i data-lucide="settings"></i><span class="nav-label">Settings</span></button>
+          </nav>
+        </div>
+
+        <div>
+          <div class="ui-card sidebar-footer-text" style="padding:12px 14px; font-size:0.76rem; margin-bottom:10px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <span class="muted">API Status</span>
+              <span id="sidebar-api-status" class="status-tag tag-neutral">Not Configured</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <span class="muted">ML Model</span>
+              <span id="sidebar-model-status" class="status-tag tag-green">Active</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="muted">Scans</span>
+              <strong id="header-scan-count" class="mono">0</strong>
+            </div>
+          </div>
+          <div class="sidebar-sep"></div>
+          <button class="app-nav-item" onclick="navigateRoute('/docs')"><i data-lucide="help-circle"></i><span class="nav-label">Help</span></button>
+          <button class="app-nav-item" onclick="navigateRoute('/')"><i data-lucide="globe"></i><span class="nav-label">Back to Website</span></button>
+        </div>
+      </aside>
+
+      <div class="app-workspace">
+        <!-- TAB: EMAIL SCANNER (DEFAULT /app LANDING SCREEN) -->
+        <div id="tab-app-scanner" class="app-tab active">
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px; margin-bottom:18px;">
+            <div>
+              <h1 style="margin:0 0 4px; font-size:1.75rem; font-weight:800;">Welcome to SENTINEL AI</h1>
+              <p class="muted" style="margin:0;">Intelligent email classification and spam detection.</p>
+            </div>
+            <span class="status-tag tag-orange">Analyze an Email</span>
+          </div>
+
+          <div class="scanner-steps" aria-label="Scanning workflow steps">
+            <div id="wf-pill-1" class="scan-step-pill active"><span class="step-badge">1</span><span>Input</span></div>
+            <div id="wf-pill-2" class="scan-step-pill"><span class="step-badge">2</span><span>Analysis</span></div>
+            <div id="wf-pill-3" class="scan-step-pill"><span class="step-badge">3</span><span>Result</span></div>
+          </div>
+
+          <!-- Mode Selection Cards -->
+          <div class="mode-grid" role="radiogroup" aria-label="Analysis Mode">
+            <button type="button" id="mode-card-standard" class="mode-card selected" onclick="selectAnalysisMode('standard')">
+              <div class="mode-card-top">
+                <span class="mode-title">STANDARD ANALYSIS</span>
+                <span class="status-tag tag-green">Always Available</span>
+              </div>
+              <div class="mode-sub">Local Machine Learning · No API Key Required</div>
+            </button>
+            <button type="button" id="mode-card-ai" class="mode-card" onclick="selectAnalysisMode('ai')">
+              <div class="mode-card-top">
+                <span class="mode-title">AI-ENHANCED ANALYSIS</span>
+                <span id="mode-ai-badge" class="status-tag tag-neutral">API Key Required</span>
+              </div>
+              <div class="mode-sub">Machine Learning + AI Explanation · Security Recommendations</div>
+            </button>
+          </div>
+          <div id="mode-privacy-note" class="mode-privacy hidden">
+            <strong>External AI Notice:</strong> In AI-Enhanced mode, email content is sent securely via the backend to your configured AI provider for secondary analysis.
+            <button class="btn btn-outline btn-sm" style="margin-left:8px;" onclick="navigateRoute('/app/api-settings')">API Settings</button>
+          </div>
+
+          <div class="scanner-grid">
+            <div class="ui-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
+                <strong>Analyze an Email</strong>
+                <div class="btn-group">
+                  <button class="btn btn-outline btn-sm" onclick="loadSampleEmail()"><i data-lucide="sparkles"></i><span>Sample Email</span></button>
+                  <button class="btn btn-outline btn-sm" onclick="clearScanner()"><i data-lucide="eraser"></i><span>Clear</span></button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="scan-subject">Email Subject</label>
+                <input id="scan-subject" type="text" placeholder="e.g., Action Required: Verify your account" oninput="clearScanError()" />
+              </div>
+              <div class="form-group">
+                <div class="label-row">
+                  <label for="scan-body">Email Content</label>
+                  <span id="scan-counter" class="mono muted" style="font-size:0.78rem;">0 chars · 0 words</span>
+                </div>
+                <textarea id="scan-body" rows="8" placeholder="Paste email content here..." oninput="updateScannerCounter(); clearScanError()"></textarea>
+                <div id="scan-error" class="form-error hidden" role="alert"></div>
+              </div>
+              <button id="btn-analyze" class="btn btn-accent btn-full btn-lg" onclick="runEmailScan()">
+                <i data-lucide="scan-search"></i><span>Analyze Email</span>
+              </button>
+            </div>
+
+            <div class="ui-card">
+              <div id="scanner-idle" class="state-center">
+                <div class="state-orb"><i data-lucide="shield"></i></div>
+                <h3>Ready to analyze</h3>
+                <p class="muted">Paste an email on the left and click <strong>Analyze Email</strong> to run the classifier.</p>
+              </div>
+
+              <div id="scanner-loading" class="state-center hidden">
+                <div class="spinner"></div>
+                <h3>Analysing message...</h3>
+                <p class="muted">Preprocessing text, extracting TF-IDF features, and running Naive Bayes.</p>
+              </div>
+
+              <div id="scanner-result" class="hidden">
+                <div id="result-banner" class="result-banner">
+                  <div class="result-head">
+                    <span id="result-icon" class="result-icon"></span>
+                    <div>
+                      <div id="result-badge" class="result-verdict">SPAM</div>
+                      <div style="font-size:0.84rem;">Confidence: <strong id="result-conf-val" class="mono">0.0%</strong> · Risk: <strong id="result-risk-val">High</strong></div>
+                    </div>
+                  </div>
+                  <p id="result-desc" style="margin:0; font-size:0.86rem;"></p>
+                </div>
+
+                <div id="result-meta" class="muted mono mt-12" style="font-size:0.78rem;"></div>
+
+                <div class="meter-box">
+                  <div class="meter-row"><span>Spam Probability</span><strong id="prob-spam-val" class="mono">0.0%</strong></div>
+                  <div class="meter-track"><div id="prob-spam-bar" class="meter-fill red"></div></div>
+                  <div class="meter-row mt-12"><span>Legitimate Probability</span><strong id="prob-ham-val" class="mono">0.0%</strong></div>
+                  <div class="meter-track"><div id="prob-ham-bar" class="meter-fill green"></div></div>
+                </div>
+
+                <div id="signal-words-box" class="mt-16 hidden">
+                  <strong style="font-size:0.82rem;">Model Signal Words</strong>
+                  <div id="signal-pills" class="signal-pills"></div>
+                </div>
+
+                <!-- AI-Enhanced Secondary Findings or Automatic Fallback -->
+                <div id="ai-fallback-box" class="ai-fallback hidden"></div>
+                <div id="ai-analysis-box" class="ai-panel hidden"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compact Overview Strip Below Scanner -->
+          <div class="grid-2 mt-20" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+            <div class="ui-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <strong style="font-size:0.88rem;">Spam Detection Summary</strong>
+                <button class="btn btn-outline btn-sm" onclick="navigateRoute('/app/dashboard')">Dashboard</button>
+              </div>
+              <div class="info-list">
+                <div><span>Total Scans</span><strong id="app-sum-total" class="mono">0</strong></div>
+                <div><span>Spam Detected</span><strong id="app-sum-spam" class="mono text-red">0</strong></div>
+                <div><span>Legitimate</span><strong id="app-sum-ham" class="mono text-green">0</strong></div>
+              </div>
+            </div>
+
+            <div class="ui-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <strong style="font-size:0.88rem;">Recent Scans</strong>
+                <button class="btn btn-outline btn-sm" onclick="navigateRoute('/app/history')">History</button>
+              </div>
+              <div id="app-recent-mini" class="muted" style="font-size:0.82rem;">No scans recorded yet.</div>
+            </div>
+
+            <div class="ui-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <strong style="font-size:0.88rem;">Model Performance</strong>
+                <button class="btn btn-outline btn-sm" onclick="navigateRoute('/app/intelligence')">Details</button>
+              </div>
+              <div class="info-list">
+                <div><span>Test Accuracy</span><strong id="app-mini-acc" class="mono">--</strong></div>
+                <div><span>Precision / Recall</span><strong id="app-mini-pr" class="mono">--</strong></div>
+                <div><span>F1-Score</span><strong id="app-mini-f1" class="mono">--</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: OVERVIEW DASHBOARD -->
+        <div id="tab-app-dashboard" class="app-tab">
+          <!-- 1. Dashboard Hero -->
+          <div class="dash-hero">
+            <div class="dash-hero-top">
+              <div>
+                <span class="kicker">Command Workspace</span>
+                <h1>Security Overview</h1>
+                <p class="muted" style="margin:0;">Your intelligent workspace for email threat detection and analysis.</p>
+              </div>
+              <div class="btn-group">
+                <button class="btn btn-accent" onclick="navigateRoute('/app/scanner')">
+                  <i data-lucide="scan-search"></i><span>Analyze New Email</span>
+                </button>
+                <button class="btn btn-outline" onclick="navigateRoute('/app/bulk')">
+                  <i data-lucide="upload-cloud"></i><span>Upload Email Dataset</span>
+                </button>
+              </div>
+            </div>
+            <div class="dash-hero-meta">
+              <span class="status-tag tag-neutral">Mode: <strong id="ov-mode-val">Standard ML</strong></span>
+              <span id="ov-ml-badge" class="status-tag tag-green">ML Model: Available</span>
+              <span id="ov-api-badge" class="status-tag tag-neutral">API: Not Configured</span>
+              <span class="status-tag tag-neutral">Last Analysis: <strong id="ov-last-scan" class="mono">None yet</strong></span>
+            </div>
+          </div>
+
+          <!-- 2. Intelligence Overview (4 KPI Panels) -->
+          <div class="kpi-4">
+            <div class="kpi-card">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="kpi-label">Total Emails Analyzed</span>
+                <i data-lucide="mail" style="width:16px;height:16px;color:var(--blue);"></i>
+              </div>
+              <div id="dash-total" class="kpi-value mono">0</div>
+              <span class="muted" style="font-size:0.76rem;">Single + bulk session scans</span>
+            </div>
+            <div class="kpi-card">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="kpi-label">Spam Detected</span>
+                <i data-lucide="shield-alert" style="width:16px;height:16px;color:var(--red);"></i>
+              </div>
+              <div id="dash-spam" class="kpi-value mono text-red">0</div>
+              <span class="muted" style="font-size:0.76rem;">Flagged suspicious messages</span>
+            </div>
+            <div class="kpi-card">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="kpi-label">Legitimate Emails</span>
+                <i data-lucide="shield-check" style="width:16px;height:16px;color:var(--green);"></i>
+              </div>
+              <div id="dash-ham" class="kpi-value mono text-green">0</div>
+              <span class="muted" style="font-size:0.76rem;">Verified safe communications</span>
+            </div>
+            <div class="kpi-card">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="kpi-label">Bulk Analysis Sessions</span>
+                <i data-lucide="layers" style="width:16px;height:16px;color:var(--orange);"></i>
+              </div>
+              <div id="dash-bulk-count" class="kpi-value mono">0</div>
+              <span class="muted" style="font-size:0.76rem;">Completed CSV batch runs</span>
+            </div>
+          </div>
+
+          <!-- 3. Main Analytics Section (2-Column) -->
+          <div id="ov-analytics-empty" class="ui-card state-center mt-20">
+            <div class="state-orb"><i data-lucide="bar-chart-3"></i></div>
+            <h3>No Analysis Data Yet</h3>
+            <p class="muted">Run your first single-email scan or upload a CSV dataset to populate live classification and threat analytics.</p>
+            <button class="btn btn-accent btn-sm" onclick="navigateRoute('/app/scanner')">Analyze Your First Email</button>
+          </div>
+
+          <div id="ov-analytics-grid" class="grid-2 mt-20 hidden">
+            <div class="ui-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+                <div>
+                  <h3 style="margin:0; font-size:0.98rem;">Email Classification Analytics</h3>
+                  <p class="muted" style="margin:0; font-size:0.78rem;">Spam vs. legitimate trend</p>
+                </div>
+                <select id="ov-time-filter" style="max-width:140px; padding:5px 8px; font-size:0.78rem;" onchange="renderOverviewCharts()">
+                  <option value="all">All Session</option>
+                  <option value="10">Last 10 Scans</option>
+                  <option value="5">Last 5 Scans</option>
+                </select>
+              </div>
+              <div class="chart-box" style="height:230px;"><canvas id="chart-ov-trend"></canvas></div>
+            </div>
+
+            <div class="ui-card">
+              <div style="margin-bottom:12px;">
+                <h3 style="margin:0; font-size:0.98rem;">Threat Overview</h3>
+                <p class="muted" style="margin:0; font-size:0.78rem;">Risk category distribution from actual probabilities</p>
+              </div>
+              <div class="chart-box" style="height:230px;"><canvas id="chart-ov-risk"></canvas></div>
+            </div>
+          </div>
+
+          <!-- 4. Quick Analysis Section -->
+          <div class="grid-2 mt-20">
+            <div class="ui-card">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <div style="display:flex; align-items:center; gap:10px;">
+                  <div class="bento-icon orange" style="margin:0; width:36px; height:36px;"><i data-lucide="mail"></i></div>
+                  <div>
+                    <h3 style="margin:0; font-size:0.98rem;">Single Email Scanner</h3>
+                    <p class="muted" style="margin:0; font-size:0.8rem;">Instant subject &amp; body classification</p>
+                  </div>
+                </div>
+                <button class="btn btn-accent btn-sm" onclick="navigateRoute('/app/scanner')">Analyze Email</button>
+              </div>
+              <div class="quick-preview">
+                Paste email content → TF-IDF + MultinomialNB → <strong>SPAM / NOT SPAM</strong> verdict, confidence &amp; signal words.
+              </div>
+            </div>
+
+            <div class="ui-card">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <div style="display:flex; align-items:center; gap:10px;">
+                  <div class="bento-icon blue" style="margin:0; width:36px; height:36px;"><i data-lucide="file-spreadsheet"></i></div>
+                  <div>
+                    <h3 style="margin:0; font-size:0.98rem;">Bulk Email Analysis</h3>
+                    <p class="muted" style="margin:0; font-size:0.8rem;">Batch CSV upload, filtering &amp; export</p>
+                  </div>
+                </div>
+                <button class="btn btn-outline btn-sm" onclick="navigateRoute('/app/bulk')">Upload Dataset</button>
+              </div>
+              <div class="quick-preview">
+                Upload <code>.csv</code> → Column mapping → Batch processing with live progress &amp; CSV/JSON/Summary export.
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Analysis Mode Status -->
+          <div class="ui-card mt-20">
+            <h3 style="margin:0 0 12px; font-size:0.98rem;">Analysis Mode Status</h3>
+            <div class="mode-status-grid">
+              <div id="ov-mode-card-std" class="mode-status-card active">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                  <strong>STANDARD ML</strong>
+                  <span class="status-tag tag-green">Always Available</span>
+                </div>
+                <div class="muted" style="font-size:0.82rem;">Local TF-IDF + Multinomial Naive Bayes · No API key required.</div>
+              </div>
+              <div id="ov-mode-card-ai" class="mode-status-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                  <strong>AI-ENHANCED</strong>
+                  <span id="ov-ai-conn-tag" class="status-tag tag-neutral">Not Configured</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                  <span id="ov-ai-provider-txt" class="muted" style="font-size:0.82rem;">External AI provider optional</span>
+                  <button class="btn btn-outline btn-sm" onclick="navigateRoute('/app/api-settings')">Configure</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6. Recent Activity -->
+          <div class="ui-card mt-20">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+              <div>
+                <h3 style="margin:0; font-size:0.98rem;">Recent Activity</h3>
+                <p class="muted" style="margin:0; font-size:0.78rem;">Click any row to inspect full classification details</p>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <input id="ov-act-search" type="text" placeholder="Search subject..." style="max-width:190px; padding:6px 10px; font-size:0.82rem;" oninput="state.ovPage=1; renderAppDashboard()" />
+                <select id="ov-act-sort" style="max-width:160px; padding:6px 10px; font-size:0.82rem;" onchange="renderAppDashboard()">
+                  <option value="newest">Newest First</option>
+                  <option value="conf_desc">Confidence: High → Low</option>
+                  <option value="conf_asc">Confidence: Low → High</option>
+                </select>
+              </div>
+            </div>
+            <div id="dash-recent-empty" class="muted" style="font-size:0.88rem;">No scans recorded yet. Use Email Scanner to analyze a message.</div>
+            <div id="dash-recent-wrap" class="table-wrap hidden">
+              <table class="data-table">
+                <thead><tr><th>Email Subject</th><th>Classification</th><th>Confidence</th><th>Mode</th><th>Date &amp; Time</th><th class="text-right">Action</th></tr></thead>
+                <tbody id="dash-recent-tbody"></tbody>
+              </table>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px; font-size:0.82rem;">
+                <span id="ov-page-info" class="muted">Page 1</span>
+                <div class="btn-group">
+                  <button class="btn btn-outline btn-sm" onclick="changeOvPage(-1)">Prev</button>
+                  <button class="btn btn-outline btn-sm" onclick="changeOvPage(1)">Next</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7. Model Health Panel -->
+          <div class="ui-card mt-20">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+              <div>
+                <h3 style="margin:0; font-size:0.98rem;">Model Health</h3>
+                <p class="muted" style="margin:0; font-size:0.78rem;">Actual evaluation metrics from the held-out test split</p>
+              </div>
+              <button class="btn btn-outline btn-sm" onclick="navigateRoute('/app/intelligence')">Open Model Intelligence</button>
+            </div>
+            <div class="kpi-4">
+              <div><span class="kpi-label">Availability</span><div id="mh-avail" class="mono" style="font-weight:700; color:var(--green);">Active</div></div>
+              <div><span class="kpi-label">Model Type</span><div class="mono" style="font-weight:600; font-size:0.88rem;">MultinomialNB + TF-IDF</div></div>
+              <div><span class="kpi-label">Dataset</span><div id="mh-dataset" class="mono" style="font-weight:700;">--</div></div>
+              <div><span class="kpi-label">Test Accuracy / F1</span><div id="mh-metrics" class="mono" style="font-weight:700;">--</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: BULK CSV UPLOAD -->
+        <div id="tab-app-bulk" class="app-tab">
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px; margin-bottom:18px;">
+            <div>
+              <h2 style="margin:0 0 4px;">Bulk Email Analysis</h2>
+              <p class="muted" style="margin:0;">Analyse multiple emails and identify spam patterns efficiently.</p>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="downloadSampleCsv()"><i data-lucide="download"></i><span>Download Sample CSV</span></button>
+          </div>
+
+          <!-- Bulk Mode Selector -->
+          <div class="mode-grid" role="radiogroup" aria-label="Bulk Analysis Mode">
+            <button type="button" id="bulk-mode-standard" class="mode-card selected" onclick="selectBulkMode('standard')">
+              <div class="mode-card-top">
+                <span class="mode-title">STANDARD ANALYSIS</span>
+                <span class="status-tag tag-green">No API Key Required</span>
+              </div>
+              <div class="mode-sub">Fast offline TF-IDF + MultinomialNB batch classification</div>
+            </button>
+            <button type="button" id="bulk-mode-ai" class="mode-card" onclick="selectBulkMode('ai')">
+              <div class="mode-card-top">
+                <span class="mode-title">AI-ENHANCED ANALYSIS</span>
+                <span id="bulk-ai-badge" class="status-tag tag-neutral">API Key Required</span>
+              </div>
+              <div class="mode-sub">Controlled batch AI security explanation + ML comparison</div>
+            </button>
+          </div>
+          <div id="bulk-privacy-note" class="mode-privacy hidden">
+            <strong>External AI Notice:</strong> AI-Enhanced Bulk Analysis sends valid emails in controlled batches to your configured AI provider. Standard ML runs first and is never overwritten.
+          </div>
+
+          <!-- Upload & Validation -->
+          <div class="ui-card">
+            <div id="dropzone" class="dropzone" onclick="document.getElementById('bulk-file-input').click()">
+              <input id="bulk-file-input" type="file" accept=".csv" hidden onchange="handleBulkFileSelect(this.files[0])" />
+              <i data-lucide="upload-cloud" style="width:32px; height:32px; color:var(--orange); margin-bottom:8px;"></i>
+              <h3 id="dropzone-title" style="margin:0 0 4px;">Drag &amp; drop a CSV file here, or click to select</h3>
+              <p class="muted" style="margin:0 auto; font-size:0.84rem;">Supported: UTF-8/Latin-1 <code>.csv</code> (max 10 MB / 2,000 rows) with columns like <code>subject</code>, <code>message</code>, and optional <code>email_id</code>.</p>
+            </div>
+
+            <div id="bulk-validation-error" class="form-error hidden" role="alert"></div>
+
+            <!-- Column Mapping & File Status -->
+            <div id="bulk-controls" class="hidden mt-16" style="border-top:1px solid var(--border); padding-top:16px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+                <div>
+                  <strong id="bulk-filename" class="mono">file.csv</strong>
+                  <span id="bulk-validation-badge" class="status-tag tag-green">Validated</span>
+                  <span id="bulk-record-count" class="status-tag tag-neutral">0 rows</span>
+                </div>
+                <button id="btn-bulk-run" class="btn btn-accent" onclick="startBulkAnalysisJob()">
+                  <i data-lucide="play"></i><span>Start Analysis</span>
+                </button>
+              </div>
+
+              <div class="grid-2" style="grid-template-columns: repeat(3, minmax(0, 1fr)); gap:12px;">
+                <div class="form-group" style="margin-bottom:0;">
+                  <label for="map-msg-col">Message Column *</label>
+                  <select id="map-msg-col"></select>
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                  <label for="map-subj-col">Subject Column (Optional)</label>
+                  <select id="map-subj-col"></select>
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                  <label for="map-id-col">Email ID Column (Optional)</label>
+                  <select id="map-id-col"></select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Processing Interface -->
+          <div id="bulk-progress-card" class="ui-card mt-20 hidden">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+              <div>
+                <strong id="bulk-prog-title">Processing Emails...</strong>
+                <span id="bulk-prog-mode" class="status-tag tag-neutral" style="margin-left:8px;">Standard ML</span>
+              </div>
+              <strong id="bulk-prog-pct" class="mono">0%</strong>
+            </div>
+            <div class="meter-track"><div id="bulk-prog-bar" class="meter-fill green" style="background:var(--orange);"></div></div>
+            <div class="kpi-4 mt-16">
+              <div><span class="kpi-label">Total</span><div id="bp-total" class="mono" style="font-weight:700;">0</div></div>
+              <div><span class="kpi-label">Processed</span><div id="bp-proc" class="mono text-green" style="font-weight:700;">0</div></div>
+              <div><span class="kpi-label">Remaining</span><div id="bp-rem" class="mono" style="font-weight:700;">0</div></div>
+              <div><span class="kpi-label">Failed / Skipped</span><div id="bp-fail" class="mono text-red" style="font-weight:700;">0</div></div>
+            </div>
+            <div id="bp-current" class="muted mono mt-12" style="font-size:0.78rem;"></div>
+            <div id="bulk-fallback-banner" class="ai-fallback hidden"></div>
+          </div>
+
+          <!-- Bulk Results Dashboard -->
+          <div id="bulk-results-wrap" class="hidden mt-20">
+            <div class="kpi-4">
+              <div class="kpi-card"><span class="kpi-label">Total Emails</span><div id="bulk-total" class="kpi-value mono">0</div></div>
+              <div class="kpi-card"><span class="kpi-label">Spam Detected</span><div id="bulk-spam" class="kpi-value mono text-red">0</div></div>
+              <div class="kpi-card"><span class="kpi-label">Legitimate Emails</span><div id="bulk-ham" class="kpi-value mono text-green">0</div></div>
+              <div class="kpi-card"><span class="kpi-label">Failed / Skipped</span><div id="bulk-invalid" class="kpi-value mono">0</div></div>
+            </div>
+
+            <!-- Visual Analytics -->
+            <div class="grid-2 mt-20">
+              <div class="ui-card">
+                <h3 style="margin-top:0; font-size:0.95rem;">Spam vs. Legitimate Distribution</h3>
+                <div class="chart-box" style="height:220px;"><canvas id="chart-bulk-dist"></canvas></div>
+              </div>
+              <div class="ui-card">
+                <h3 style="margin-top:0; font-size:0.95rem;">Risk Category Distribution</h3>
+                <div class="chart-box" style="height:220px;"><canvas id="chart-bulk-risk"></canvas></div>
+              </div>
+              <div class="ui-card">
+                <h3 style="margin-top:0; font-size:0.95rem;">Confidence Distribution</h3>
+                <div class="chart-box" style="height:220px;"><canvas id="chart-bulk-conf"></canvas></div>
+              </div>
+              <div id="bulk-agree-card" class="ui-card hidden">
+                <h3 style="margin-top:0; font-size:0.95rem;">AI / ML Agreement</h3>
+                <div class="chart-box" style="height:220px;"><canvas id="chart-bulk-agree"></canvas></div>
+              </div>
+            </div>
+
+            <!-- Results Table & Exports -->
+            <div class="ui-card mt-20">
+              <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+                <div style="display:flex; gap:8px; flex-wrap:wrap; flex:1;">
+                  <input id="bulk-search" type="text" placeholder="Search email ID, subject, or message..." style="max-width:240px;" oninput="state.bulkPage=1; renderBulkTable()" />
+                  <select id="bulk-filter" style="max-width:165px;" onchange="state.bulkPage=1; renderBulkTable()">
+                    <option value="All">All Results</option>
+                    <option value="Spam">Spam Only</option>
+                    <option value="Not Spam">Not Spam Only</option>
+                    <option value="Skipped">Skipped / Empty</option>
+                  </select>
+                  <select id="bulk-sort" style="max-width:190px;" onchange="state.bulkPage=1; renderBulkTable()">
+                    <option value="orig">Original Order</option>
+                    <option value="desc">Confidence: High to Low</option>
+                    <option value="asc">Confidence: Low to High</option>
+                  </select>
+                </div>
+                <div class="btn-group">
+                  <button class="btn btn-primary btn-sm" onclick="exportBulkJob('csv')"><i data-lucide="download"></i><span>CSV</span></button>
+                  <button class="btn btn-outline btn-sm" onclick="exportBulkJob('json')"><span>JSON</span></button>
+                  <button class="btn btn-outline btn-sm" onclick="exportBulkJob('summary')"><span>Summary</span></button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Email ID</th><th>Subject</th><th>Classification</th><th>Confidence</th><th>Risk Level</th><th>AI Status</th><th class="text-right">Actions</th></tr></thead>
+                  <tbody id="bulk-tbody"></tbody>
+                </table>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; font-size:0.84rem;">
+                <span id="bulk-page-info" class="muted">Page 1</span>
+                <div class="btn-group">
+                  <button class="btn btn-outline btn-sm" onclick="changeBulkPage(-1)">Prev</button>
+                  <button class="btn btn-outline btn-sm" onclick="changeBulkPage(1)">Next</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Saved Bulk Sessions History -->
+          <div class="ui-card mt-20">
+            <h3 style="margin-top:0; font-size:0.98rem;">Bulk Analysis Sessions</h3>
+            <div id="bulk-sessions-empty" class="muted" style="font-size:0.86rem;">No bulk sessions recorded yet.</div>
+            <div id="bulk-sessions-wrap" class="table-wrap hidden">
+              <table class="data-table">
+                <thead><tr><th>Session ID</th><th>Filename</th><th>Mode</th><th>Date</th><th>Total</th><th>Spam</th><th>Legitimate</th><th>Status</th><th class="text-right">Action</th></tr></thead>
+                <tbody id="bulk-sessions-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: ANALYSIS HISTORY -->
+        <div id="tab-app-history" class="app-tab">
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+            <div>
+              <h2 style="margin:0 0 4px;">Analysis History</h2>
+              <p class="muted" style="margin:0;">Audit log of emails classified during this session.</p>
+            </div>
+            <button class="btn btn-danger-outline btn-sm" onclick="promptClearHistory()"><i data-lucide="trash-2"></i><span>Clear History</span></button>
+          </div>
+
+          <div class="ui-card">
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+              <input id="hist-search" type="text" placeholder="Search subject or content..." style="max-width:240px;" oninput="renderHistoryPage()" />
+              <select id="hist-filter-cls" style="max-width:180px;" onchange="renderHistoryPage()">
+                <option value="All">All Classifications</option>
+                <option value="spam">Spam</option>
+                <option value="ham">Not Spam</option>
+              </select>
+              <input id="hist-filter-date" type="date" style="max-width:170px;" onchange="renderHistoryPage()" />
+            </div>
+
+            <div id="hist-empty" class="state-center"><p class="muted">No detection records match the current view.</p></div>
+            <div id="hist-table-wrap" class="table-wrap hidden">
+              <table class="data-table">
+                <thead><tr><th>ID</th><th>Subject</th><th>Result</th><th>Confidence</th><th>Timestamp</th><th class="text-right">Actions</th></tr></thead>
+                <tbody id="hist-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: MODEL INTELLIGENCE (IN-APP) -->
+        <div id="tab-app-intelligence" class="app-tab">
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+            <div>
+              <h2 style="margin:0 0 4px;">Model Intelligence</h2>
+              <p class="muted" style="margin:0;">Held-out test evaluation metrics from the Multinomial Naive Bayes model.</p>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="retrainModel()"><i data-lucide="refresh-cw"></i><span>Retrain Model</span></button>
+          </div>
+          <div class="kpi-4">
+            <div class="kpi-card"><span class="kpi-label">Accuracy</span><div id="app-intel-acc" class="kpi-value mono">--</div></div>
+            <div class="kpi-card"><span class="kpi-label">Precision</span><div id="app-intel-prec" class="kpi-value mono">--</div></div>
+            <div class="kpi-card"><span class="kpi-label">Recall</span><div id="app-intel-rec" class="kpi-value mono">--</div></div>
+            <div class="kpi-card"><span class="kpi-label">F1-Score</span><div id="app-intel-f1" class="kpi-value mono">--</div></div>
+          </div>
+          <div class="ui-card mt-20">
+            <h3 style="margin-top:0;">Confusion Matrix (Test Split)</h3>
+            <div id="app-confusion-matrix" class="cm-grid"></div>
+          </div>
+        </div>
+
+        <!-- TAB: SETTINGS (Includes AI API Key Storage & Display Preferences) -->
+        <div id="tab-app-settings" class="app-tab">
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+            <div>
+              <h2 style="margin:0 0 4px;">Settings &amp; AI API Key</h2>
+              <p class="muted" style="margin:0;">Optionally store an AI API key for AI-Enhanced Analysis, or adjust display preferences.</p>
+            </div>
+            <span id="api-conn-badge" class="status-tag tag-neutral">Not Configured</span>
+          </div>
+
+          <div class="grid-2">
+            <!-- AI API Key Storage Card -->
+            <div id="ai-api-config-card" class="ui-card">
+              <h3 style="margin-top:0;">Store AI API Key (Optional)</h3>
+              <p class="muted" style="font-size:0.84rem; margin-top:-4px;">Standard ML Analysis works without any key. Add any Gemini, OpenAI, Claude, Groq, or OpenRouter key to unlock AI-Enhanced Analysis.</p>
+              <div class="form-group">
+                <label for="api-provider">AI Provider</label>
+                <select id="api-provider" onchange="updateModelOptions()">
+                  <option value="auto">Auto-Detect from Key (Recommended)</option>
+                  <option value="gemini">Google Gemini (AI Studio / Vertex)</option>
+                  <option value="openai">OpenAI</option>
+                  <option value="anthropic">Anthropic Claude</option>
+                  <option value="groq">Groq</option>
+                  <option value="openrouter">OpenRouter</option>
+                  <option value="custom">Custom OpenAI-Compatible</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="api-model">Analysis Model</label>
+                <select id="api-model">
+                  <option value="auto (best default for key)">auto (best default for key)</option>
+                </select>
+              </div>
+              <div id="api-base-url-group" class="form-group hidden">
+                <label for="api-base-url">Custom Chat Completions URL</label>
+                <input id="api-base-url" type="text" placeholder="https://api.example.com/v1/chat/completions" />
+              </div>
+              <div class="form-group">
+                <div class="label-row">
+                  <label for="api-key-input">API Key</label>
+                  <span id="api-masked-hint" class="mono muted" style="font-size:0.76rem;">No key saved</span>
+                </div>
+                <input id="api-key-input" type="password" placeholder="Paste your API key here (stored on backend .env)" autocomplete="off" />
+              </div>
+              <div class="btn-group">
+                <button class="btn btn-accent btn-sm" onclick="saveAiSettings()"><i data-lucide="save"></i><span>Save API Key</span></button>
+                <button class="btn btn-outline btn-sm" onclick="testAiSettings()"><i data-lucide="plug"></i><span>Test Connection</span></button>
+                <button class="btn btn-danger-outline btn-sm" onclick="removeAiKey()"><i data-lucide="trash-2"></i><span>Remove Key</span></button>
+              </div>
+              <div id="api-test-msg" class="muted mt-12" style="font-size:0.84rem;"></div>
+            </div>
+
+            <!-- Display & Model Management -->
+            <div style="display:flex; flex-direction:column; gap:18px;">
+              <div class="ui-card">
+                <h3 style="margin-top:0;">Display Preferences</h3>
+                <div class="form-group">
+                  <label for="setting-theme">Color Theme</label>
+                  <select id="setting-theme" onchange="applyTheme(this.value)">
+                    <option value="dark">RedSun Dark (Near-Black &amp; Deep Navy)</option>
+                    <option value="light">Light Editorial (Warm Off-White)</option>
+                  </select>
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                  <label for="setting-density">Table Row Density</label>
+                  <select id="setting-density" onchange="setTableDensity(this.value)">
+                    <option value="comfortable">Comfortable</option>
+                    <option value="compact">Compact</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="ui-card">
+                <h3 style="margin-top:0;">Security, Model &amp; Session</h3>
+                <div class="info-list">
+                  <div><span>Key Storage</span><strong>Backend .env (Never in browser)</strong></div>
+                  <div><span>Standard Mode</span><strong>100% Offline Local ML</strong></div>
+                </div>
+                <div class="btn-group mt-16">
+                  <button class="btn btn-primary btn-sm" onclick="retrainModel()"><i data-lucide="refresh-cw"></i><span>Retrain ML Model</span></button>
+                  <button class="btn btn-danger-outline btn-sm" onclick="promptClearHistory()"><i data-lucide="trash-2"></i><span>Clear History</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       PAGE 4: MODEL INTELLIGENCE
+       ===================================================================== -->
+  <div id="view-intelligence" class="site-view">
+    <section class="page-hero">
+      <div class="container" style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px;">
+        <div>
+          <span class="kicker">Model Intelligence</span>
+          <h1>Transparent evaluation on held-out test data.</h1>
+          <p>All accuracy, precision, recall, F1-score, and confusion matrix values are computed directly from the evaluated scikit-learn model.</p>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="retrainModel()"><i data-lucide="refresh-cw"></i><span>Retrain Model</span></button>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="kpi-4">
+          <div class="kpi-card"><span class="kpi-label">Accuracy</span><div id="intel-acc" class="kpi-value mono">--</div><span id="intel-test-sz" class="muted" style="font-size:0.78rem;">Test split</span></div>
+          <div class="kpi-card"><span class="kpi-label">Precision</span><div id="intel-prec" class="kpi-value mono">--</div><span class="muted" style="font-size:0.78rem;">Spam precision</span></div>
+          <div class="kpi-card"><span class="kpi-label">Recall</span><div id="intel-rec" class="kpi-value mono">--</div><span class="muted" style="font-size:0.78rem;">Spam recall</span></div>
+          <div class="kpi-card"><span class="kpi-label">F1-Score</span><div id="intel-f1" class="kpi-value mono">--</div><span id="intel-train-sz" class="muted" style="font-size:0.78rem;">Train split</span></div>
+        </div>
+
+        <div class="grid-2 mt-20">
+          <div class="ui-card">
+            <h3 style="margin-top:0;">Confusion Matrix</h3>
+            <div id="confusion-matrix" class="cm-grid"></div>
+          </div>
+          <div class="ui-card">
+            <h3 style="margin-top:0;">Spam vs. Legitimate Distribution</h3>
+            <div class="chart-box"><canvas id="chart-intel-dist"></canvas></div>
+          </div>
+        </div>
+
+        <div class="grid-2 mt-20">
+          <div class="ui-card">
+            <h3 style="margin-top:0;">Evaluation Metrics (%)</h3>
+            <div class="chart-box"><canvas id="chart-intel-metrics"></canvas></div>
+          </div>
+          <div class="ui-card">
+            <h3 style="margin-top:0;">Model &amp; Dataset Overview</h3>
+            <div class="info-list">
+              <div><span>Algorithm</span><strong>Multinomial Naive Bayes</strong></div>
+              <div><span>Feature Extractor</span><strong>TF-IDF (1–2 n-grams)</strong></div>
+              <div><span>Vocabulary Size</span><strong id="intel-vocab" class="mono">--</strong></div>
+              <div><span>Dataset Size</span><strong id="intel-total" class="mono">--</strong></div>
+              <div><span>Split Strategy</span><strong>80% Train / 20% Test (Stratified)</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- =====================================================================
+       PAGE 5: DOCUMENTATION / PROJECT INFORMATION
+       ===================================================================== -->
+  <div id="view-docs" class="site-view">
+    <section class="page-hero">
+      <div class="container">
+        <span class="kicker">Documentation</span>
+        <h1>How SENTINEL AI works under the hood.</h1>
+        <p>Architecture, dataset details, machine learning workflow, limitations, and usage guide.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" style="max-width:880px;">
+        <div class="ui-card mb-20">
+          <h2 style="margin-top:0;">About SENTINEL AI</h2>
+          <p class="muted">SENTINEL AI is a supervised machine-learning spam email classifier built with Python, Flask, Pandas, and scikit-learn. It classifies text messages as <strong>SPAM</strong> or <strong>NOT SPAM</strong> in real time and supports single-email inspection as well as bulk CSV analysis.</p>
+
+          <h3>Machine Learning Workflow</h3>
+          <ol class="muted" style="padding-left:20px;">
+            <li><strong>Text Preprocessing:</strong> Lowercases text, replaces URLs and email addresses with normalized tokens, removes punctuation, and collapses whitespace.</li>
+            <li><strong>Leakage-Free Split:</strong> Splits <code>data/spam_dataset.csv</code> into 80% training and 20% testing before fitting the vectorizer.</li>
+            <li><strong>TF-IDF Vectorization:</strong> Extracts unigram and bigram Term Frequency–Inverse Document Frequency features.</li>
+            <li><strong>Multinomial Naive Bayes:</strong> Computes class probabilities and log-odds feature contributions.</li>
+          </ol>
+
+          <h3>Limitations</h3>
+          <p class="muted" style="margin-bottom:0;">The bundled dataset is a curated starter corpus for demonstration and educational use. Predictions rely solely on text content and do not inspect SMTP headers, SPF/DKIM records, or binary attachments.</p>
+        </div>
+
+        <h3 class="mt-24">Frequently Asked Questions</h3>
+        <div class="faq-list mt-12">
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)"><span>How do I use the Email Scanner?</span><i data-lucide="chevron-down"></i></button>
+            <div class="faq-a">Click <strong>Get Started</strong> in the top bar, paste an email subject and body (or click <strong>Sample Email</strong>), and press <strong>Analyze Email</strong> to run the trained model.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)"><span>Are the confidence scores and metrics real?</span><i data-lucide="chevron-down"></i></button>
+            <div class="faq-a">Yes. Confidence scores come directly from <code>MultinomialNB.predict_proba()</code>, and all Model Intelligence metrics are computed on the held-out 20% test split.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)"><span>What format is required for Bulk CSV Upload?</span><i data-lucide="chevron-down"></i></button>
+            <div class="faq-a">Upload any UTF-8 <code>.csv</code> file with a text column (such as <code>message</code>, <code>text</code>, or <code>body</code>). You can also download a sample CSV directly from the Bulk Analysis tab.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- FOOTER (Marketing Website Only) -->
+  <footer id="marketing-footer" class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-link" style="margin-bottom:10px;">
+            <img src="/assets/logo.png" alt="SENTINEL AI" class="brand-logo" style="width:28px;height:28px;" onerror="this.style.display='none'" />
+            <span>SENTINEL AI</span>
+          </div>
+          <p class="muted" style="font-size:0.86rem; max-width:280px;">AI-powered spam email classification built with Python, TF-IDF, and Multinomial Naive Bayes.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <button onclick="navigateRoute('/')">Home</button>
+          <button onclick="navigateRoute('/app/scanner')">Email Scanner</button>
+          <button onclick="navigateRoute('/app/bulk')">Bulk CSV Upload</button>
+        </div>
+        <div class="footer-col">
+          <h4>Intelligence</h4>
+          <button onclick="navigateRoute('/features')">Features</button>
+          <button onclick="navigateRoute('/model-intelligence')">Model Intelligence</button>
+          <button onclick="goHowItWorks()">How It Works</button>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <button onclick="navigateRoute('/docs')">Documentation</button>
+          <button onclick="navigateRoute('/app/history')">Analysis History</button>
+          <button onclick="navigateRoute('/app/settings')">Settings</button>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 SENTINEL AI. All rights reserved.</span>
+        <span>Python · Flask · Scikit-learn · TF-IDF + MultinomialNB</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL & TOAST -->
+  <div id="modal-overlay" class="modal-overlay hidden" onclick="closeModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <h3 id="modal-title" style="margin:0;">Details</h3>
+        <button class="icon-btn" onclick="closeModal()"><i data-lucide="x"></i></button>
+      </div>
+      <div id="modal-body"></div>
+      <div id="modal-footer" class="modal-footer"></div>
+    </div>
+  </div>
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
