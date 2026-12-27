@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="232" height="28" viewBox="0 0 232 28" role="img" aria-label="SCIKIT-LEARN: ML PIPELINE">
+  <rect x="0" y="0" width="122" height="28" fill="#555555" />
+  <rect x="122" y="0" width="110" height="28" fill="#F7931E" />
+  <text x="61" y="17.5" fill="#FFFFFF" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="10" font-weight="bold" letter-spacing="1" text-anchor="middle">SCIKIT-LEARN</text>
+  <text x="177" y="17.5" fill="#FFFFFF" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="10" font-weight="bold" letter-spacing="1" text-anchor="middle">ML PIPELINE</text>
+</svg>

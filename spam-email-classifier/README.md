@@ -14,8 +14,8 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.10+" />
   <img src="https://img.shields.io/badge/FLASK-WEB_FRAMEWORK-000000?style=for-the-badge&logo=flask&logoColor=white" alt="Flask" />
-  <img src="https://img.shields.io/static/v1?label=SCIKIT-LEARN&message=ML%20PIPELINE&color=F7931E&style=for-the-badge" alt="scikit-learn" />
-  <img src="https://img.shields.io/static/v1?label=PANDAS&message=DATA%20PROCESSING&color=150458&style=for-the-badge" alt="Pandas" />
+  <img src="./assets/badge-scikit-learn.svg" alt="scikit-learn" height="28" />
+  <img src="./assets/badge-pandas.svg" alt="Pandas" height="28" />
   <br />
   <img src="https://img.shields.io/badge/NumPy-Arrays-013243?style=for-the-badge&logo=numpy&logoColor=white" alt="NumPy" />
   <img src="https://img.shields.io/badge/Chart.js-Analytics-FF6384?style=for-the-badge&logo=chartdotjs&logoColor=white" alt="Chart.js" />

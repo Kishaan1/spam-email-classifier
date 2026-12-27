@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="218" height="28" viewBox="0 0 218 28" role="img" aria-label="PANDAS: DATA PROCESSING">
+  <rect x="0" y="0" width="76" height="28" fill="#555555" />
+  <rect x="76" y="0" width="142" height="28" fill="#150458" />
+  <text x="38" y="17.5" fill="#FFFFFF" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="10" font-weight="bold" letter-spacing="1" text-anchor="middle">PANDAS</text>
+  <text x="147" y="17.5" fill="#FFFFFF" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="10" font-weight="bold" letter-spacing="1" text-anchor="middle">DATA PROCESSING</text>
+</svg>
